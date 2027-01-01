@@ -4,6 +4,7 @@
 // Repository Baseline Suite: Legionzorview/claude-agent-sdk-playbooks (edition a480867b7e02)
 import fs from 'node:fs';
 import path from 'node:path';
+import strictest from '@tsconfig/strictest';
 
 const SKILL_SLUG = "anthropic";
 const SKILL_TITLE = "Anthropic";

@@ -4,6 +4,7 @@
 // Repository Baseline Suite: Legionzorview/claude-agent-sdk-playbooks (edition 232202d1e2b7)
 import fs from 'node:fs';
 import path from 'node:path';
+import strictest from '@tsconfig/strictest';
 
 const SKILL_SLUG = "drizzle-sql-pro";
 const SKILL_TITLE = "Drizzle SQL Pro";

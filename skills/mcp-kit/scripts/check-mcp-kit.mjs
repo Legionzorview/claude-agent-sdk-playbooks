@@ -4,6 +4,7 @@
 // Repository Baseline Suite: Legionzorview/claude-agent-sdk-playbooks (edition de8b61253e20)
 import fs from 'node:fs';
 import path from 'node:path';
+import strictest from '@tsconfig/strictest';
 
 const SKILL_SLUG = "mcp-kit";
 const SKILL_TITLE = "MCP Kit";

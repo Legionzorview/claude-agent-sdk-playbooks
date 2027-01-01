@@ -4,6 +4,7 @@
 // Repository Baseline Suite: Legionzorview/claude-agent-sdk-playbooks (edition 27fd6e18f7bd)
 import fs from 'node:fs';
 import path from 'node:path';
+import strictest from '@tsconfig/strictest';
 
 const SKILL_SLUG = "ef-core";
 const SKILL_TITLE = "EF Core";
