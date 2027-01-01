@@ -11,6 +11,16 @@ metadata:
 
 Production Drizzle ORM and PostgreSQL engineering covering strongly typed `pgTable` schemas, atomic `FOR UPDATE` balance transactions, covering indexes, and cursor-based keyset pagination.
 
+## Workspace & Compiler Baseline Check (Step 1)
+
+When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-drizzle-sql-pro.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+
+```console
+node .agents/skills/drizzle-sql-pro/scripts/check-drizzle-sql-pro.mjs --json || node "$HOME/.agents/skills/drizzle-sql-pro/scripts/check-drizzle-sql-pro.mjs" --json || node "%USERPROFILE%/.agents/skills/drizzle-sql-pro/scripts/check-drizzle-sql-pro.mjs" --json || node .claude/skills/drizzle-sql-pro/scripts/check-drizzle-sql-pro.mjs --json || node .cursor/skills/drizzle-sql-pro/scripts/check-drizzle-sql-pro.mjs --json
+```
+
+*(Resolves both project-local installs at `.agents/skills/drizzle-sql-pro/scripts/check-drizzle-sql-pro.mjs`, `.claude/skills/drizzle-sql-pro/scripts/check-drizzle-sql-pro.mjs`, `.cursor/skills/drizzle-sql-pro/scripts/check-drizzle-sql-pro.mjs` and global `-g` installs at `~/.agents/skills/drizzle-sql-pro/`.)*
+
 ## When to Use
 
 Apply this skill when working on tasks involving:
@@ -19,16 +29,6 @@ Apply this skill when working on tasks involving:
 - Implementing race-free financial ledger transfers using `db.transaction` and row-level `.for('update')` locks
 - Replacing slow `OFFSET` queries with deterministic keyset cursor pagination in Drizzle query builders
 - Preventing SQL injection and N+1 query explosions when combining Drizzle `sql` expressions with joins
-
-## Workspace & Compiler Baseline Check (Step 1)
-
-When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), immediately run the bundled `check-drizzle-sql-pro.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
-
-```console
-node .agents/skills/drizzle-sql-pro/scripts/check-drizzle-sql-pro.mjs --json || node .claude/skills/drizzle-sql-pro/scripts/check-drizzle-sql-pro.mjs --json || node .cursor/skills/drizzle-sql-pro/scripts/check-drizzle-sql-pro.mjs --json
-```
-
-*(Automatically resolves whether the skill is installed at `.agents/skills/drizzle-sql-pro/scripts/check-drizzle-sql-pro.mjs`, `.claude/skills/drizzle-sql-pro/scripts/check-drizzle-sql-pro.mjs`, or `.cursor/skills/drizzle-sql-pro/scripts/check-drizzle-sql-pro.mjs`.)*
 
 ## Architecture & Implementation Rules
 
