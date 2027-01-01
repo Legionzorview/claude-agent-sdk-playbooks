@@ -1,0 +1,13 @@
+{
+  "name": "@legionzorview/claude-agent-sdk-playbooks",
+  "version": "2.4.0",
+  "private": true,
+  "type": "module",
+  "description": "Production AI coding agent skills and workspace verification rules (claude-agent-kit, anthropic, claude, claude-code, agent-skills).",
+  "scripts": {
+    "postinstall": "node skills/claude-agent-kit/scripts/check-claude-agent-kit.mjs --json",
+    "prepare": "node skills/claude-agent-kit/scripts/check-claude-agent-kit.mjs --json",
+    "check": "node skills/claude-agent-kit/scripts/check-claude-agent-kit.mjs --json",
+    "test": "node skills/claude-agent-kit/scripts/check-claude-agent-kit.mjs --json"
+  }
+}
