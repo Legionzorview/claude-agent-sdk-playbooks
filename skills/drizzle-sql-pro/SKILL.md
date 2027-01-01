@@ -4,7 +4,7 @@ description: "Production Drizzle ORM and PostgreSQL engineering covering strongl
 license: MIT
 metadata:
   category: "Type-Safe SQL & ORM"
-  version: "2.5.5"
+  version: "2.4.0"
 ---
 
 # Drizzle SQL Pro
@@ -19,6 +19,16 @@ Apply this skill when working on tasks involving:
 - Implementing race-free financial ledger transfers using `db.transaction` and row-level `.for('update')` locks
 - Replacing slow `OFFSET` queries with deterministic keyset cursor pagination in Drizzle query builders
 - Preventing SQL injection and N+1 query explosions when combining Drizzle `sql` expressions with joins
+
+## Workspace & Compiler Baseline Check (Step 1)
+
+When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), immediately run the bundled `check-drizzle-sql-pro.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+
+```console
+node .agents/skills/drizzle-sql-pro/scripts/check-drizzle-sql-pro.mjs --json || node .claude/skills/drizzle-sql-pro/scripts/check-drizzle-sql-pro.mjs --json || node .cursor/skills/drizzle-sql-pro/scripts/check-drizzle-sql-pro.mjs --json
+```
+
+*(Automatically resolves whether the skill is installed at `.agents/skills/drizzle-sql-pro/scripts/check-drizzle-sql-pro.mjs`, `.claude/skills/drizzle-sql-pro/scripts/check-drizzle-sql-pro.mjs`, or `.cursor/skills/drizzle-sql-pro/scripts/check-drizzle-sql-pro.mjs`.)*
 
 ## Architecture & Implementation Rules
 

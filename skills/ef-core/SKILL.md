@@ -4,7 +4,7 @@ description: "Production Entity Framework Core engineering covering `AsNoTrackin
 license: MIT
 metadata:
   category: "NET Data Access & ORM"
-  version: "2.5.5"
+  version: "2.4.0"
 ---
 
 # EF Core
@@ -19,6 +19,16 @@ Apply this skill when working on tasks involving:
 - Implementing optimistic concurrency control with `IsRowVersion()` and deterministic `DbUpdateConcurrencyException` handling
 - Accelerating hot read endpoints using `AsNoTracking()`, explicit DTO `.Select(...)` projections, and `EF.CompileAsyncQuery`
 - Running set-based bulk updates with `ExecuteUpdateAsync` and `CancellationToken` propagation across async DbContext pipelines
+
+## Workspace & Compiler Baseline Check (Step 1)
+
+When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), immediately run the bundled `check-ef-core.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+
+```console
+node .agents/skills/ef-core/scripts/check-ef-core.mjs --json || node .claude/skills/ef-core/scripts/check-ef-core.mjs --json || node .cursor/skills/ef-core/scripts/check-ef-core.mjs --json
+```
+
+*(Automatically resolves whether the skill is installed at `.agents/skills/ef-core/scripts/check-ef-core.mjs`, `.claude/skills/ef-core/scripts/check-ef-core.mjs`, or `.cursor/skills/ef-core/scripts/check-ef-core.mjs`.)*
 
 ## Architecture & Implementation Rules
 
