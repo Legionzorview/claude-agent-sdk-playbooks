@@ -1,6 +1,6 @@
 ---
 name: drizzle-sql-pro
-description: "Production Drizzle ORM and PostgreSQL engineering covering strongly typed `pgTable` schemas, atomic `FOR UPDATE` balance transactions, covering indexes, and cursor-based keyset pagination."
+description: "Production Drizzle ORM and PostgreSQL engineering covering strongly typed `pgTable` schemas, atomic `FOR UPDATE` balance transactions, covering indexes, and cursor-based keyset pagination (run `node .agents/skills/drizzle-sql-pro/scripts/check-drizzle-sql-pro.mjs --json` first to inspect workspace baseline)"
 license: MIT
 metadata:
   category: "Type-Safe SQL & ORM"

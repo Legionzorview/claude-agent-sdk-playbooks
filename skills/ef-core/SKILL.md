@@ -1,6 +1,6 @@
 ---
 name: ef-core
-description: "Production Entity Framework Core engineering covering `AsNoTracking()` read projections, `AsSplitQuery()` cartesian-explosion prevention, `IsRowVersion()` optimistic concurrency, and `ExecuteUpdateAsync` bulk ops."
+description: "Production Entity Framework Core engineering covering `AsNoTracking()` read projections, `AsSplitQuery()` cartesian-explosion prevention, `IsRowVersion()` optimistic concurrency, and `ExecuteUpdateAsync` bulk ops (run `node .agents/skills/ef-core/scripts/check-ef-core.mjs --json` first to inspect workspace baseline)"
 license: MIT
 metadata:
   category: "NET Data Access & ORM"
