@@ -4,7 +4,7 @@ description: "Production Entity Framework Core engineering covering `AsNoTrackin
 license: MIT
 metadata:
   category: "NET Data Access & ORM"
-  version: "2.4.0"
+  version: "2.4.1"
 ---
 
 # EF Core

@@ -4,7 +4,7 @@ description: "Production Drizzle ORM and PostgreSQL engineering covering strongl
 license: MIT
 metadata:
   category: "Type-Safe SQL & ORM"
-  version: "2.4.0"
+  version: "2.4.1"
 ---
 
 # Drizzle SQL Pro
