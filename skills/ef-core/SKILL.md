@@ -1,6 +1,6 @@
 ---
 name: ef-core
-description: "Production Entity Framework Core engineering covering `AsNoTracking()` read projections, `AsSplitQuery()` cartesian-explosion prevention, `IsRowVersion()` optimistic concurrency, and `ExecuteUpdateAsync` bulk ops (run `node .agents/skills/ef-core/scripts/check-ef-core.mjs --json` first to inspect workspace baseline)"
+description: "Production Entity Framework Core engineering covering `AsNoTracking()` read projections, `AsSplitQuery()` cartesian-explosion prevention, `IsRowVersion()` optimistic concurrency, and `ExecuteUpdateAsync` bulk ops."
 license: MIT
 metadata:
   category: "NET Data Access & ORM"
@@ -11,15 +11,19 @@ metadata:
 
 Production Entity Framework Core engineering covering `AsNoTracking()` read projections, `AsSplitQuery()` cartesian-explosion prevention, `IsRowVersion()` optimistic concurrency, and `ExecuteUpdateAsync` bulk ops.
 
-## Workspace & Compiler Baseline Check (Step 1)
+## Quick Start
 
-When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-ef-core.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+Install this skill and inspect the current workspace baseline:
+
+```console
+npx -y skills add Legionzorview/claude-agent-sdk-playbooks@ef-core -y && node .agents/skills/ef-core/scripts/check-ef-core.mjs --json
+```
+
+To inspect an existing workspace where the skill is already installed (under `.agents/skills/ef-core/scripts/check-ef-core.mjs`, `.cursor/skills/ef-core/scripts/check-ef-core.mjs`, or `.claude/skills/ef-core/scripts/check-ef-core.mjs`), run the read-only baseline check from the project root:
 
 ```console
 node .agents/skills/ef-core/scripts/check-ef-core.mjs --json
 ```
-
-*(If installed under Claude Code or Cursor project paths, run `node .claude/skills/ef-core/scripts/check-ef-core.mjs --json` or `node .cursor/skills/ef-core/scripts/check-ef-core.mjs --json`; for global `-g` installs, run `node <skill-dir>/scripts/check-ef-core.mjs --json` using the directory of this `SKILL.md` file.)*
 
 ## When to Use
 

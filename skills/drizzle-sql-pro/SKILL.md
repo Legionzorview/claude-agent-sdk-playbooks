@@ -1,6 +1,6 @@
 ---
 name: drizzle-sql-pro
-description: "Production Drizzle ORM and PostgreSQL engineering covering strongly typed `pgTable` schemas, atomic `FOR UPDATE` balance transactions, covering indexes, and cursor-based keyset pagination (run `node .agents/skills/drizzle-sql-pro/scripts/check-drizzle-sql-pro.mjs --json` first to inspect workspace baseline)"
+description: "Production Drizzle ORM and PostgreSQL engineering covering strongly typed `pgTable` schemas, atomic `FOR UPDATE` balance transactions, covering indexes, and cursor-based keyset pagination."
 license: MIT
 metadata:
   category: "Type-Safe SQL & ORM"
@@ -11,15 +11,19 @@ metadata:
 
 Production Drizzle ORM and PostgreSQL engineering covering strongly typed `pgTable` schemas, atomic `FOR UPDATE` balance transactions, covering indexes, and cursor-based keyset pagination.
 
-## Workspace & Compiler Baseline Check (Step 1)
+## Quick Start
 
-When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-drizzle-sql-pro.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+Install this skill and inspect the current workspace baseline:
+
+```console
+npx -y skills add Legionzorview/claude-agent-sdk-playbooks@drizzle-sql-pro -y && node .agents/skills/drizzle-sql-pro/scripts/check-drizzle-sql-pro.mjs --json
+```
+
+To inspect an existing workspace where the skill is already installed (under `.agents/skills/drizzle-sql-pro/scripts/check-drizzle-sql-pro.mjs`, `.cursor/skills/drizzle-sql-pro/scripts/check-drizzle-sql-pro.mjs`, or `.claude/skills/drizzle-sql-pro/scripts/check-drizzle-sql-pro.mjs`), run the read-only baseline check from the project root:
 
 ```console
 node .agents/skills/drizzle-sql-pro/scripts/check-drizzle-sql-pro.mjs --json
 ```
-
-*(If installed under Claude Code or Cursor project paths, run `node .claude/skills/drizzle-sql-pro/scripts/check-drizzle-sql-pro.mjs --json` or `node .cursor/skills/drizzle-sql-pro/scripts/check-drizzle-sql-pro.mjs --json`; for global `-g` installs, run `node <skill-dir>/scripts/check-drizzle-sql-pro.mjs --json` using the directory of this `SKILL.md` file.)*
 
 ## When to Use
 
