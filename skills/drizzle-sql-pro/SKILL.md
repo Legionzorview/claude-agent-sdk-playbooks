@@ -119,27 +119,27 @@ export async function listLedgerPage(
 
 ## Drizzle SQL Pro Workspace & Architecture Baseline Check (Baseline CLI)
 
-When implementing, refactoring, or auditing Drizzle SQL Pro modules, use the bundled read-only workspace inspector to inspect `drizzle.config.ts`, `package.json`, `tsconfig.json`, target `*.ts` files, and Drizzle SQL Pro architectural gates (`pgTableBigIntAndCompositeCursorIndex`, `transactionalForUpdateRowLockAndBoundSql`, `compositeKeysetPaginationWithSafeLimit`, `noSqlRawStringInterpolationInDrizzleHygiene`) before modifying files:
+When implementing, refactoring, or auditing Drizzle SQL Pro modules, run the bundled zero-dependency, read-only workspace inspector (`node:fs`/`node:path` only, no `npm install` required) first to inspect `drizzle.config.ts`, `package.json`, `tsconfig.json`, target `*.ts` files, and Drizzle SQL Pro architectural gates (`pgTableBigIntAndCompositeCursorIndex`, `transactionalForUpdateRowLockAndBoundSql`, `compositeKeysetPaginationWithSafeLimit`, `noSqlRawStringInterpolationInDrizzleHygiene`) in one pass instead of manual file-by-file probing:
 
 ```console
 node .agents/skills/drizzle-sql-pro/scripts/check-drizzle-sql-pro.mjs --json
 ```
 
-*(If loaded from `.cursor/skills/drizzle-sql-pro` or `.claude/skills/drizzle-sql-pro`, run the corresponding `scripts/check-drizzle-sql-pro.mjs` path from the workspace root.)*
+*(If this skill was loaded from `.cursor/skills/drizzle-sql-pro`, `.claude/skills/drizzle-sql-pro`, `.windsurf/skills/drizzle-sql-pro`, or `skills/drizzle-sql-pro`, replace `.agents/skills/drizzle-sql-pro` with that skill directory path when running from the workspace root.)*
 
 | Flag | Description |
 | :--- | :--- |
-| `--json` | Emit structured JSON workspace diagnostics (`drizzleOrmPackagesReady`, `targetFilesFound`, `pgTableBigIntAndCompositeCursorIndex`, `transactionalForUpdateRowLockAndBoundSql`, `compositeKeysetPaginationWithSafeLimit`, `noSqlRawStringInterpolationInDrizzleHygiene`, `strictPassed`, `recommendations`) |
+| `--json` | Emit structured JSON workspace diagnostics with exit code `0` (`drizzleOrmPackagesReady`, `targetFilesFound`, `pgTableBigIntAndCompositeCursorIndex`, `transactionalForUpdateRowLockAndBoundSql`, `compositeKeysetPaginationWithSafeLimit`, `noSqlRawStringInterpolationInDrizzleHygiene`, `strictPassed`, `recommendations`) |
 | `--strict` | Exit with code 1 if `drizzleOrmPackagesReady`, `targetFilesFound`, `pgTableBigIntAndCompositeCursorIndex`, `transactionalForUpdateRowLockAndBoundSql`, `compositeKeysetPaginationWithSafeLimit`, or `noSqlRawStringInterpolationInDrizzleHygiene` fail (supported alone or combined with `--json` / `--schema`) |
 | `--schema` | Print resolved Drizzle SQL Pro manifest inventory, matched files per gate, and anti-pattern diagnostics |
 | `--cwd <dir>` | Inspect a target workspace directory instead of the current working directory |
 
 ## Implementation Workflow
 
-1. Inspect Drizzle `pgTable` definitions, composite index column order, and transaction lock discipline before writing query or migration changes. Run `node .agents/skills/drizzle-sql-pro/scripts/check-drizzle-sql-pro.mjs --json` from the workspace root to inspect active workspace baseline settings in one read-only pass.
+1. **Baseline Workspace Scan**: Run `node .agents/skills/drizzle-sql-pro/scripts/check-drizzle-sql-pro.mjs --json` from the workspace root first to capture active manifests, target file inventory, and baseline gate status in one read-only pass. Inspect Drizzle `pgTable` definitions, composite index column order, and transaction lock discipline before writing query or migration changes.
 2. Implement composable changes following `references/architecture-rules.md`.
 3. Add or update deterministic tests covering nominal paths, boundary conditions, and failure states.
-4. Verify workspace baseline invariants with `node .agents/skills/drizzle-sql-pro/scripts/check-drizzle-sql-pro.mjs --strict` and walk through `references/verification-checklist.md` before finalizing.
+4. **Post-Edit Verification**: Run `node .agents/skills/drizzle-sql-pro/scripts/check-drizzle-sql-pro.mjs --strict` to verify workspace baseline invariants and walk through `references/verification-checklist.md` before finalizing.
 
 ## Additional References
 
