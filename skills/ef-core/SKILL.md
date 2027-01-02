@@ -1,6 +1,6 @@
 ---
 name: ef-core
-description: "Production Entity Framework Core engineering covering `AsNoTracking()` read projections, `AsSplitQuery()` cartesian-explosion prevention, `IsRowVersion()` optimistic concurrency, and `ExecuteUpdateAsync` bulk ops."
+description: "Production Entity Framework Core engineering covering `AsNoTracking()` read projections, `AsSplitQuery()` cartesian-explosion prevention, `IsRowVersion()` optimistic concurrency, and `ExecuteUpdateAsync` bulk ops. Includes bundled read-only workspace baseline inspector (`node .agents/skills/ef-core/scripts/check-ef-core.mjs --json`)."
 license: MIT
 metadata:
   category: "NET Data Access & ORM"
@@ -11,7 +11,7 @@ metadata:
 
 Production Entity Framework Core engineering covering `AsNoTracking()` read projections, `AsSplitQuery()` cartesian-explosion prevention, `IsRowVersion()` optimistic concurrency, and `ExecuteUpdateAsync` bulk ops.
 
-## Quick Start
+## Quick Start & Implementation Workflow
 
 Install this skill and inspect the current workspace baseline:
 
@@ -19,11 +19,9 @@ Install this skill and inspect the current workspace baseline:
 npx -y skills add Legionzorview/claude-agent-sdk-playbooks@ef-core -y && node .agents/skills/ef-core/scripts/check-ef-core.mjs --json
 ```
 
-To inspect an existing workspace where the skill is already installed (under `.agents/skills/ef-core/scripts/check-ef-core.mjs`, `.cursor/skills/ef-core/scripts/check-ef-core.mjs`, or `.claude/skills/ef-core/scripts/check-ef-core.mjs`), run the read-only baseline check from the project root:
-
-```console
-node .agents/skills/ef-core/scripts/check-ef-core.mjs --json
-```
+1. **Baseline Workspace Scan**: Run `node .agents/skills/ef-core/scripts/check-ef-core.mjs --json` (or `node .cursor/skills/ef-core/scripts/check-ef-core.mjs --json` / `node .claude/skills/ef-core/scripts/check-ef-core.mjs --json`) from the workspace root first to capture active manifests, target file inventory, and baseline gate status in one read-only pass (`node:fs`/`node:path` only, exit code `0`) before modifying files.
+2. **Apply Architecture Rules**: Implement composable changes aligned with the JSON baseline report and the reference patterns below.
+3. **Post-Edit Verification**: Run `node .agents/skills/ef-core/scripts/check-ef-core.mjs --strict` to verify all baseline gates pass before finalizing.
 
 ## When to Use
 

@@ -1,6 +1,6 @@
 ---
 name: drizzle-sql-pro
-description: "Production Drizzle ORM and PostgreSQL engineering covering strongly typed `pgTable` schemas, atomic `FOR UPDATE` balance transactions, covering indexes, and cursor-based keyset pagination."
+description: "Production Drizzle ORM and PostgreSQL engineering covering strongly typed `pgTable` schemas, atomic `FOR UPDATE` balance transactions, covering indexes, and cursor-based keyset pagination. Includes bundled read-only workspace baseline inspector (`node .agents/skills/drizzle-sql-pro/scripts/check-drizzle-sql-pro.mjs --json`)."
 license: MIT
 metadata:
   category: "Type-Safe SQL & ORM"
@@ -11,7 +11,7 @@ metadata:
 
 Production Drizzle ORM and PostgreSQL engineering covering strongly typed `pgTable` schemas, atomic `FOR UPDATE` balance transactions, covering indexes, and cursor-based keyset pagination.
 
-## Quick Start
+## Quick Start & Implementation Workflow
 
 Install this skill and inspect the current workspace baseline:
 
@@ -19,11 +19,9 @@ Install this skill and inspect the current workspace baseline:
 npx -y skills add Legionzorview/claude-agent-sdk-playbooks@drizzle-sql-pro -y && node .agents/skills/drizzle-sql-pro/scripts/check-drizzle-sql-pro.mjs --json
 ```
 
-To inspect an existing workspace where the skill is already installed (under `.agents/skills/drizzle-sql-pro/scripts/check-drizzle-sql-pro.mjs`, `.cursor/skills/drizzle-sql-pro/scripts/check-drizzle-sql-pro.mjs`, or `.claude/skills/drizzle-sql-pro/scripts/check-drizzle-sql-pro.mjs`), run the read-only baseline check from the project root:
-
-```console
-node .agents/skills/drizzle-sql-pro/scripts/check-drizzle-sql-pro.mjs --json
-```
+1. **Baseline Workspace Scan**: Run `node .agents/skills/drizzle-sql-pro/scripts/check-drizzle-sql-pro.mjs --json` (or `node .cursor/skills/drizzle-sql-pro/scripts/check-drizzle-sql-pro.mjs --json` / `node .claude/skills/drizzle-sql-pro/scripts/check-drizzle-sql-pro.mjs --json`) from the workspace root first to capture active manifests, target file inventory, and baseline gate status in one read-only pass (`node:fs`/`node:path` only, exit code `0`) before modifying files.
+2. **Apply Architecture Rules**: Implement composable changes aligned with the JSON baseline report and the reference patterns below.
+3. **Post-Edit Verification**: Run `node .agents/skills/drizzle-sql-pro/scripts/check-drizzle-sql-pro.mjs --strict` to verify all baseline gates pass before finalizing.
 
 ## When to Use
 
